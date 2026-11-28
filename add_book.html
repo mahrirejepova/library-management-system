@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+</head>
+<body>
+
+    <h1>Add New Book</h1>
+
+    <form method="POST" action="{{ url_for('add_book') }}">
+
+        <label>Book Title:</label>
+        <input type="text" name="title" required>
+
+        <br><br>
+
+        <label>ISBN:</label>
+        <input type="text" name="isbn" required>
+
+        <br><br>
+
+        <label>Author:</label>
+        <input type="text" name="author" required>
+
+        <br><br>
+
+        <label>Publisher:</label>
+        <input type="text" name="publisher">
+
+        <br><br>
+
+        <label>Publication Year:</label>
+        <input type="number" name="publication_year">
+
+        <br><br>
+
+        <label>Category:</label>
+        <input type="text" name="category">
+
+        <br><br>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Add Book</button>
+
+    </form>
+
+</body>
+</html>

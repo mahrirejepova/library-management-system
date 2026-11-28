@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Staff | Library Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Library System</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/staff">Staff</a>
+        <a href="/loans">Loans</a>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Add New Staff</h1>
+        <p>Register a new library staff member.</p>
+
+        <div class="section">
+
+            <form method="POST">
+
+                <label>Name</label>
+                <input type="text" name="name"
+                       maxlength="100" required>
+
+                <label>Email</label>
+                <input type="email" name="email"
+                       maxlength="100">
+
+                <label>Phone Number</label>
+                <input type="text" name="phone_number"
+                       maxlength="20">
+
+                <button type="submit">Add Staff</button>
+
+            </form>
+
+            <br>
+
+            <a href="{{ url_for('staff') }}">Back to Staff</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

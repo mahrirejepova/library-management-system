@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page dashboard-v2">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 7v14M12 7C9 4 5 4 2 5v14c4-1 7-1 10 2"/>
+                    <path d="M12 7c3-3 7-3 10-2v14c-4-1-7-1-10 2"/>
+                </svg>
+            </div>
+
+            <span>
+                <strong>Library System</strong>
+                <small>Management</small>
+            </span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/books" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Books</span>
+            </a>
+
+            <a href="/members" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Members</span>
+            </a>
+
+            <a href="/staff" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Staff</span>
+            </a>
+
+            <a href="/loans" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                <span>Loans</span>
+            </a>
+
+        </nav>
+
+        <!-- DECORATIVE BOOKS -->
+        <div class="sidebar-art">
+            <div class="sidebar-art-leaf">❧</div>
+
+            <div class="side-books">
+                <span class="side-book side-book-one"></span>
+                <span class="side-book side-book-two"></span>
+                <span class="side-book side-book-three"></span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <form method="GET"
+                  action="{{ url_for('books') }}"
+                  class="global-search">
+
+                <button type="submit">⌕</button>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search books, authors, categories..."
+                >
+
+            </form>
+
+            <div class="topbar-profile">
+
+                <div class="notification-icon">
+                    ♧
+                    <span></span>
+                </div>
+
+                <div class="profile-avatar">M</div>
+
+            </div>
+
+        </header>
+
+
+        <main class="dashboard-content">
+
+            <!-- HERO -->
+            <section class="hero-banner">
+
+                <div class="hero-content">
+
+                    <span class="hero-eyebrow">
+                        LIBRARY MANAGEMENT SYSTEM
+                    </span>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Welcome to your library dashboard.
+                    </p>
+
+                </div>
+
+                <!-- CSS BOOKSHELF ILLUSTRATION -->
+                <div class="hero-visual">
+
+                    <div class="hero-plant">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="hero-shelf">
+
+                        <div class="hero-book-row">
+                            <i></i><i></i><i></i><i></i>
+                            <i></i><i></i><i></i><i></i>
+                            <i></i><i></i>
+                        </div>
+
+                        <div class="hero-shelf-line"></div>
+
+                        <div class="hero-book-row second-row">
+                            <i></i><i></i><i></i><i></i>
+                            <i></i><i></i><i></i><i></i>
+                            <i></i><i></i>
+                        </div>
+
+                        <div class="hero-shelf-line"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="v2-stats-grid">
+
+                <div class="v2-stat-card stat-books">
+                    <div class="v2-stat-icon">▤</div>
+
+                    <div>
+                        <h3>Total Books</h3>
+                        <strong>{{ total_books }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="v2-stat-card stat-members">
+                    <div class="v2-stat-icon">♧</div>
+
+                    <div>
+                        <h3>Total Members</h3>
+                        <strong>{{ total_members }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="v2-stat-card stat-borrowed">
+                    <div class="v2-stat-icon">⇄</div>
+
+                    <div>
+                        <h3>Borrowed Books</h3>
+                        <strong>{{ borrowed_books }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="v2-stat-card stat-available">
+                    <div class="v2-stat-icon">✓</div>
+
+                    <div>
+                        <h3>Available Books</h3>
+                        <strong>{{ available_books }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="v2-stat-card stat-overdue">
+                    <div class="v2-stat-icon">!</div>
+
+                    <div>
+                        <h3>Overdue Books</h3>
+                        <strong>{{ overdue_books }}</strong>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- BOTTOM PANELS -->
+            <section class="v2-dashboard-panels">
+
+
+                <!-- LIBRARY OVERVIEW -->
+                <div class="v2-panel overview-widget">
+
+                    <div class="v2-panel-heading">
+
+                        <div>
+                            <span class="v2-panel-eyebrow">OVERVIEW</span>
+                            <h2>Library Overview</h2>
+                        </div>
+
+                        <div class="overview-icon">▥</div>
+
+                    </div>
+
+                    <p class="overview-text">
+                        Manage books, members, staff, and borrowing
+                        activities from one place.
+                    </p>
+
+
+                    <div class="overview-details">
+
+                        <a href="/books" class="overview-item">
+                            <span class="overview-dot books-dot"></span>
+                            <div>
+                                <strong>Book Collection</strong>
+                                <small>Explore your books</small>
+                            </div>
+                            <span class="overview-arrow">→</span>
+                        </a>
+
+
+                        <a href="/members" class="overview-item">
+                            <span class="overview-dot members-dot"></span>
+                            <div>
+                                <strong>Library Members</strong>
+                                <small>Manage registered members</small>
+                            </div>
+                            <span class="overview-arrow">→</span>
+                        </a>
+
+
+                        <a href="/loans" class="overview-item">
+                            <span class="overview-dot loans-dot"></span>
+                            <div>
+                                <strong>Borrowing Activity</strong>
+                                <small>Track book transactions</small>
+                            </div>
+                            <span class="overview-arrow">→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="v2-panel quick-widget">
+
+                    <div class="v2-panel-heading">
+
+                        <div>
+                            <span class="v2-panel-eyebrow">SHORTCUTS</span>
+                            <h2>Quick Actions</h2>
+                        </div>
+
+                        <div class="overview-icon">✦</div>
+
+                    </div>
+
+
+                    <div class="v2-quick-actions">
+
+                        <a href="{{ url_for('add_book') }}"
+                           class="v2-quick-card quick-book">
+
+                            <span class="v2-quick-icon">+</span>
+                            <strong>Add Book</strong>
+
+                        </a>
+
+
+                        <a href="{{ url_for('add_member') }}"
+                           class="v2-quick-card quick-member">
+
+                            <span class="v2-quick-icon">♧</span>
+                            <strong>Add Member</strong>
+
+                        </a>
+
+
+                        <a href="{{ url_for('borrow_book') }}"
+                           class="v2-quick-card quick-loan">
+
+                            <span class="v2-quick-icon">⇄</span>
+                            <strong>Borrow Book</strong>
+
+                        </a>
+
+
+                        <a href="/loans"
+                           class="v2-quick-card quick-view">
+
+                            <span class="v2-quick-icon">▤</span>
+                            <strong>View Loans</strong>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="v2-footer">
+                <span>Library Management System</span>
+                <span>Organizing knowledge, one book at a time.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

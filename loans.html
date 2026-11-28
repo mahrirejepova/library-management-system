@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loans | Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Library System</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/staff">Staff</a>
+        <a href="/loans" class="active">Loans</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="books-header">
+
+            <div>
+                <h1>Loans</h1>
+                <p>Manage borrowed books and return activities.</p>
+            </div>
+
+            <a href="{{ url_for('borrow_book') }}"
+               class="add-book-btn">
+                + Borrow Book
+            </a>
+
+        </div>
+
+
+        <!-- LOAN TABLE -->
+        <div class="section">
+
+            <h2>Loan Records</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Member ID</th>
+                        <th>Book ID</th>
+                        <th>Staff ID</th>
+                        <th>Loan Date</th>
+                        <th>Due Date</th>
+                        <th>Loan Status</th>
+                        <th>Return Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for loan in loans %}
+
+                    <tr>
+
+                        <td>{{ loan.Loan_ID }}</td>
+
+                        <td>{{ loan.Member_ID }}</td>
+
+                        <td>{{ loan.Book_ID }}</td>
+
+                        <td>{{ loan.Staff_ID }}</td>
+
+                        <td>{{ loan.Loan_Date }}</td>
+
+                        <td>{{ loan.Due_Date }}</td>
+
+
+                        <!-- LOAN STATUS -->
+                        <td>
+                            <span class="loan-status {{ loan.Loan_Status|lower }}">
+                                {{ loan.Loan_Status }}
+                            </span>
+                        </td>
+
+
+                        <!-- RETURN DATE -->
+                        <td>
+                            {% if loan.Return_Date %}
+                                {{ loan.Return_Date }}
+                            {% else %}
+                                <span style="color: #A1AAA1;">
+                                    Not returned
+                                </span>
+                            {% endif %}
+                        </td>
+
+
+                        <!-- ACTIONS -->
+                        <td class="actions-cell">
+
+                            {% if not loan.Return_Date %}
+
+                                <form method="POST"
+                                      action="{{ url_for('return_book', loan_id=loan.Loan_ID) }}"
+                                      class="delete-form"
+                                      onsubmit="return confirm('Confirm that this book has been returned?');">
+
+                                    <button type="submit" class="edit-btn">
+                                        Return Book
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span style="color: #66866D; font-weight: 600;">
+                                    Completed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 30px;">
+                            No loan records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

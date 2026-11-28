@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Borrow Book | Library Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Library System</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/staff">Staff</a>
+        <a href="/loans">Loans</a>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Borrow Book</h1>
+        <p>Register a book loan.</p>
+
+        <div class="section">
+
+            <form method="POST">
+
+                <label>Member</label>
+                <select name="member_id" required>
+                    <option value="">Select Member</option>
+                    {% for member in members %}
+                    <option value="{{ member.Member_ID }}">
+                        {{ member.Name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Book</label>
+                <select name="book_id" required>
+                    <option value="">Select Book</option>
+                    {% for book in books %}
+                    <option value="{{ book.Book_ID }}">
+                        {{ book.Title }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Staff</label>
+                <select name="staff_id" required>
+                    <option value="">Select Staff</option>
+                    {% for person in staff %}
+                    <option value="{{ person.Staff_ID }}">
+                        {{ person.Name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Due Date</label>
+                <input type="date" name="due_date" required>
+
+                <button type="submit">Borrow Book</button>
+
+            </form>
+
+            <br>
+
+            <a href="{{ url_for('loans') }}">Back to Loans</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

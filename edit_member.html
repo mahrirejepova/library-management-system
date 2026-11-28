@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Member | Library Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Library System</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/staff">Staff</a>
+        <a href="/loans">Loans</a>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Edit Member</h1>
+        <p>Update member information.</p>
+
+        <div class="section">
+
+            <form method="POST">
+
+                <label>Name</label>
+                <input type="text" name="name"
+                       value="{{ member.Name }}" required>
+
+                <label>Email</label>
+                <input type="email" name="email"
+                       value="{{ member.Email or '' }}">
+
+                <label>Phone Number</label>
+                <input type="text" name="phone_number"
+                       value="{{ member.Phone_number or '' }}">
+
+                <label>Address</label>
+                <input type="text" name="address"
+                       value="{{ member.Address or '' }}">
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+
+            <br>
+
+            <a href="{{ url_for('members') }}">Back to Members</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
